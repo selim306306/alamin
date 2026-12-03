@@ -506,6 +506,7 @@
     var wa = lib.whatsapp ? 'https://wa.me/' + String(lib.whatsapp).replace(/\D/g, '') : '';
     ['svc-wa', 'foot-wa', 'tb-contact'].forEach(function (id) { var a = document.getElementById(id); if (a && wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; } });
     var sn = $('#svc-name'); if (sn && lib.name) sn.textContent = lib.name;
+    var lcn = $('#lib-card-name'); if (lcn && lib.name) lcn.textContent = lib.name;
     // stats strip: only real, non-zero numbers
     var s = d.stats || {};
     var count = { books: Math.max(parseInt(s.books, 10) || 0, state.books.length), students: parseInt(s.students, 10) || 0, loans: parseInt(s.loans, 10) || 0 };
