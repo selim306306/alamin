@@ -110,14 +110,15 @@
       var gov = (d.school && d.school.governorate) || '';
       var edu = (d.school && d.school.educationalAdmin) || '';
       var sub = [gov ? 'محافظة ' + gov : '', edu].filter(Boolean).join(' - ');
-      bs.textContent = sub || (shortName + ' Library Portal');
+      bs.textContent = sub || 'بوابة المكتبة';
     }
     var fs = $('#footer-school'); if (fs) fs.textContent = school;
     var ao = $('#about-official'); if (ao) ao.hidden = true;
     var days = (d.school && d.school.libraryDays) || '';
     if (days) {
-      $('#hero-days').textContent = 'أمين المكتبة موجود يومي ' + days + ' — تُجهَّز الكتب المحجوزة للاستلام في هذين اليومين';
-      $('#reserve-days-note').textContent = 'يومي ' + days;
+      var many = days.split(' و').length > 2;
+      $('#hero-days').textContent = 'أمين المكتبة موجود ' + (many ? 'أيام ' : 'يومي ') + days + ' — تُجهَّز الكتب المحجوزة للاستلام في ' + (many ? 'هذه الأيام' : 'هذين اليومين');
+      $('#reserve-days-note').textContent = (many ? 'أيام ' : 'يومي ') + days;
     }
   }
 
@@ -479,7 +480,7 @@
       ['مدير المدرسة', s.principal],
       ['أمين المكتبة', d.librarian && d.librarian.name],
       ['وكلاء المدرسة', deputies.join('\n')],
-      ['موعد المكتبة', s.libraryDays ? 'يومي ' + s.libraryDays : '']
+      ['موعد المكتبة', s.libraryDays ? (s.libraryDays.split(' و').length > 2 ? 'أيام ' : 'يومي ') + s.libraryDays : '']
     ].filter(function (x) { return x[1]; });
     var grid = $('#about-grid');
     grid.innerHTML = '';

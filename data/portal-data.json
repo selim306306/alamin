@@ -2,11 +2,11 @@
   "school": {
     "name": "مدرسة الأمين الابتدائية",
     "shortName": "ALAMIN",
-    "principal": "",
+    "principal": "الأستاذ محمد كمالي",
     "deputies": [],
     "educationalAdmin": "",
     "governorate": "",
-    "libraryDays": ""
+    "libraryDays": "الأحد والثلاثاء والأربعاء"
   },
   "librarian": {
     "name": "محمد حامد",
