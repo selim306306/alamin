@@ -37,16 +37,16 @@
   if (host && blks.length) {
     var first = document.querySelector('#coloring .col-chips'); var bar = document.createElement('div'); bar.className = 'col-filter';
     var opts = '<option value="">كل الأقسام</option>' + blks.map(function (b) { var h = b.querySelector('.col-h'); return '<option value="' + b.id + '">' + (h ? h.firstChild.textContent.trim() : b.id) + '</option>'; }).join('');
-    bar.innerHTML = '<input type="search" id="cf-q" placeholder="ابحث في الأنشطة" aria-label="بحث في الأنشطة"><select id="cf-sec" aria-label="القسم">' + opts + '</select><select id="cf-st" aria-label="الحالة"><option value="">الكل</option><option value="ready">جاهز للتحميل</option><option value="soon">قريبًا</option></select>';
+    bar.innerHTML = '<input type="search" id="cf-q" placeholder="ابحث في الأنشطة" aria-label="بحث في الأنشطة"><select id="cf-sec" aria-label="القسم">' + opts + '</select>';
     (first && first.parentNode ? first.parentNode : host).insertBefore(bar, first || host.firstChild);
     var empty = document.createElement('p'); empty.className = 'col-empty'; empty.hidden = true; empty.textContent = 'لا توجد أنشطة بهذه المواصفات الآن.';
     bar.parentNode.insertBefore(empty, bar.nextSibling);
     var apply = function () {
-      var q = bar.querySelector('#cf-q').value.trim().toLowerCase(), sec = bar.querySelector('#cf-sec').value, st = bar.querySelector('#cf-st').value, shown = 0;
+      var q = bar.querySelector('#cf-q').value.trim().toLowerCase(), sec = bar.querySelector('#cf-sec').value, shown = 0;
       blks.forEach(function (b) {
         var ready = b.getAttribute('data-ready') === '1';
         var text = (b.textContent || '').toLowerCase();
-        var ok = (!sec || b.id === sec) && (!st || (st === 'ready') === ready) && (!q || text.indexOf(q) >= 0);
+        var ok = (!sec || b.id === sec) && (!q || text.indexOf(q) >= 0);
         b.hidden = !ok; if (ok) shown++;
       });
       empty.hidden = shown > 0;
@@ -57,7 +57,7 @@
   var chips = $$('.col-chip'); if (chips.length && 'IntersectionObserver' in window) {
     var map = {}; chips.forEach(function (c) { var id = (c.getAttribute('href') || '').slice(1); if (id) map[id] = c; });
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting && map[en.target.id]) { chips.forEach(function (c) { c.classList.remove('is-active'); c.removeAttribute('aria-current'); }); map[en.target.id].classList.add('is-active'); map[en.target.id].setAttribute('aria-current', 'true'); map[en.target.id].scrollIntoView({ block: 'nearest', inline: 'center' }); } });
+      es.forEach(function (en) { if (en.isIntersecting && map[en.target.id]) { chips.forEach(function (c) { c.classList.remove('is-active'); c.removeAttribute('aria-current'); }); map[en.target.id].classList.add('is-active'); map[en.target.id].setAttribute('aria-current', 'true'); (function(c){var box=c.parentNode;if(box&&box.scrollWidth>box.clientWidth+4){var l=c.offsetLeft-box.clientWidth/2+c.offsetWidth/2;box.scrollTo({left:l,behavior:'smooth'});}})(map[en.target.id]); } });
     }, { rootMargin: '-20% 0px -65% 0px' });
     Object.keys(map).forEach(function (id) { var t = document.getElementById(id); if (t) io.observe(t); });
   }
